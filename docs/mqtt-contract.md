@@ -10,7 +10,7 @@ ESP32 (Publisher) → HiveMQ (Broker) → Node-RED (Subscriber)
 |---|---|
 | Broker | `broker.hivemq.com` |
 | Port | `1883` |
-| Topic | `aquaguard/data` |
+| Topic | `aquaguard/team-7q42/tank01/telemetry` |
 | Authentication | None |
 | QoS | 0 |
 | Retain | False |

@@ -1,0 +1,957 @@
+[
+    {
+        "id": "c1631821a9975a6f",
+        "type": "tab",
+        "label": "AquaGuard",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "1fd763b9b79d26f4",
+        "type": "tab",
+        "label": "Testing",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f70bd3d92589a8c8",
+        "type": "tab",
+        "label": "History & Analytics",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "e7e13a377fac340f",
+        "type": "mqtt-broker",
+        "name": "AquaGuard Broker",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "8ab32000745bb1c8",
+        "type": "ui-base",
+        "name": "AquaGuard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "10954cb4e64e1c12",
+        "type": "ui-theme",
+        "name": "AquaGuard Dark",
+        "colors": {
+            "surface": "#111827",
+            "primary": "#38bdf8",
+            "bgPage": "#111827",
+            "groupBg": "#252b35",
+            "groupOutline": "#374151"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "12px",
+            "groupBorderRadius": "12px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "753ec736a5729082",
+        "type": "ui-page",
+        "name": "Overview",
+        "ui": "8ab32000745bb1c8",
+        "path": "/Overview",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "10954cb4e64e1c12",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "1b3280868220ec4d",
+        "type": "ui-group",
+        "name": "Sensor Readings",
+        "page": "753ec736a5729082",
+        "width": "12",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "dc5696303a768839",
+        "type": "ui-group",
+        "name": "Water Quality",
+        "page": "753ec736a5729082",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "914d2e064b2b494f",
+        "type": "ui-group",
+        "name": "System Status",
+        "page": "753ec736a5729082",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "cb6e278c7d70b269",
+        "type": "ui-page",
+        "name": "\tHistory & Analytics",
+        "ui": "8ab32000745bb1c8",
+        "path": "/history",
+        "icon": "chart-line",
+        "layout": "grid",
+        "theme": "10954cb4e64e1c12",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ead296d5e2540ae3",
+        "type": "ui-group",
+        "name": "History Controls",
+        "page": "cb6e278c7d70b269",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": false,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "25da4e97dc8a1853",
+        "type": "ui-group",
+        "name": "Chemical Parameters",
+        "page": "cb6e278c7d70b269",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0d3b41712be9decf",
+        "type": "ui-group",
+        "name": "Physical Parameters",
+        "page": "cb6e278c7d70b269",
+        "width": "12",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "f63012e682eec67b",
+        "type": "ui-group",
+        "name": "Temperature",
+        "page": "cb6e278c7d70b269",
+        "width": "12",
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "557e2f94f549d24e",
+        "type": "mqtt in",
+        "z": "c1631821a9975a6f",
+        "name": "Receive Sensor Data",
+        "topic": "aquaguard/team-7q42/tank01/telemetry",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "e7e13a377fac340f",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 100,
+        "y": 220,
+        "wires": [
+            [
+                "7f07be22338ef623"
+            ]
+        ]
+    },
+    {
+        "id": "1c5b6ff6579cc593",
+        "type": "debug",
+        "z": "c1631821a9975a6f",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "7f07be22338ef623",
+        "type": "function",
+        "z": "c1631821a9975a6f",
+        "name": "Validate Data",
+        "func": "\nconst data = msg.payload;\n\n// Check payload structure\nif (!data || typeof data !== \"object\" || Array.isArray(data)) {\n    node.warn(\"Invalid JSON payload\");\n    return null;\n}\n\n// Check device information\nif (data.device_id !== \"tank01\" ||\n    !Number.isInteger(data.sequence)) {\n    node.warn(\"Invalid device information\");\n    return null;\n}\n\n// Validate sensor readings\nconst sensors = [\n    \"ph\",\n    \"turbidity\",\n    \"tds\",\n    \"chlorine\",\n    \"temperature\"\n];\n\nfor (const sensor of sensors) {\n    if (data[sensor] !== null &&\n        !Number.isFinite(data[sensor])) {\n        node.warn(\"Invalid sensor value: \" + sensor);\n        return null;\n    }\n}\n\n// Validate status fields\nconst waterStatuses = [\n    \"NORMAL\", \"WARNING\", \"CRITICAL\", \"UNKNOWN\"\n];\n\nconst deviceStatuses = [\n    \"HEALTHY\", \"SENSOR_FAULT\"\n];\n\nif (!waterStatuses.includes(data.water_status) ||\n    !deviceStatuses.includes(data.device_status)) {\n    node.warn(\"Invalid status\");\n    return null;\n}\n\n// Validate assessment and fault information\nif (typeof data.assessment_complete !== \"boolean\" ||\n    (data.fault_code !== null &&\n     typeof data.fault_code !== \"string\")) {\n    node.warn(\"Invalid assessment or fault information\");\n    return null;\n}\n\n// Forward valid message\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 220,
+        "wires": [
+            [
+                "1c5b6ff6579cc593",
+                "39fd51b8ea26f1ff",
+                "fbb581f9529ac343"
+            ]
+        ]
+    },
+    {
+        "id": "39fd51b8ea26f1ff",
+        "type": "function",
+        "z": "c1631821a9975a6f",
+        "name": "Extract Sensor Values",
+        "func": "\nconst data = msg.payload;\n\nreturn [\n    { payload: data.ph },\n    { payload: data.turbidity },\n    { payload: data.tds },\n    { payload: data.chlorine },\n    { payload: data.temperature }\n];\n",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 280,
+        "wires": [
+            [
+                "d92339398f13e49d"
+            ],
+            [
+                "bab2a9c415de96f8"
+            ],
+            [
+                "9e886daf1cf58684"
+            ],
+            [
+                "5057d97bb54634e3"
+            ],
+            [
+                "e064fefdea8adf9e"
+            ]
+        ]
+    },
+    {
+        "id": "d92339398f13e49d",
+        "type": "ui-gauge",
+        "z": "c1631821a9975a6f",
+        "name": "pH Gauge",
+        "group": "1b3280868220ec4d",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "pH",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ef4444",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "6",
+                "color": "#eab308",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "6.2",
+                "color": "#22c55e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "8.5",
+                "color": "#eab308",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "9",
+                "color": "#ef4444",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "14",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 830,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bab2a9c415de96f8",
+        "type": "ui-gauge",
+        "z": "c1631821a9975a6f",
+        "name": "Turbidity Gauge",
+        "group": "1b3280868220ec4d",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Turbidity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "NTU",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#22c55e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#eab308",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "5",
+                "color": "#ef4444",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "10",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 840,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5057d97bb54634e3",
+        "type": "ui-gauge",
+        "z": "c1631821a9975a6f",
+        "name": "Chlorine Gauge",
+        "group": "1b3280868220ec4d",
+        "order": 5,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Free Chlorine",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "mg/L",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ef4444",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "0.1",
+                "color": "#eab308",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "0.2",
+                "color": "#22c55e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1",
+                "color": "#eab308",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "5",
+                "color": "#ef4444",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "6",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 840,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e064fefdea8adf9e",
+        "type": "ui-gauge",
+        "z": "c1631821a9975a6f",
+        "name": "Temperature Gauge",
+        "group": "1b3280868220ec4d",
+        "order": 6,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ef4444",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "5",
+                "color": "#eab308",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "10",
+                "color": "#22c55e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "25",
+                "color": "#eab308",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "30",
+                "color": "#ef4444",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 860,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9e886daf1cf58684",
+        "type": "ui-gauge",
+        "z": "c1631821a9975a6f",
+        "name": "TDS Gauge",
+        "group": "1b3280868220ec4d",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "TDS",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "mg/L",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#22c55e",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "500",
+                "color": "#eab308",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "900",
+                "color": "#ef4444",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1000",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 830,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8f66701527e49de8",
+        "type": "ui-template",
+        "z": "c1631821a9975a6f",
+        "group": "dc5696303a768839",
+        "page": "",
+        "ui": "",
+        "name": "Water Quality Status",
+        "order": 1,
+        "width": "12",
+        "height": "3",
+        "head": "",
+        "format": "\n<template>\n    <div class=\"aq-status\"\n         :style=\"{\n             backgroundColor: current.background,\n             borderColor: current.color\n         }\">\n\n        <div class=\"aq-status-header\">\n            <v-icon\n                :color=\"current.color\"\n                size=\"44\">\n                {{ current.icon }}\n            </v-icon>\n\n            <div>\n                <div class=\"aq-heading\">\n                    Overall Water Quality\n                </div>\n\n                <div class=\"aq-status-value\"\n                     :style=\"{ color: current.color }\">\n                    {{ status }}\n                </div>\n\n                <div class=\"aq-description\">\n                    {{ current.description }}\n                </div>\n            </div>\n        </div>\n\n        <div class=\"aq-action\">\n            <strong>Recommended action:</strong>\n            {{ current.action }}\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    computed: {\n        status() {\n            const data = this.msg?.payload;\n\n            if (!data || data.assessment_complete !== true) {\n                return \"UNKNOWN\";\n            }\n\n            const status = data.water_status;\n\n            return [\"NORMAL\", \"WARNING\", \"CRITICAL\"]\n                .includes(status)\n                ? status\n                : \"UNKNOWN\";\n        },\n\n        current() {\n            const states = {\n                NORMAL: {\n                    color: \"#6EE7B7\",\n                    background: \"#15382E\",\n                    icon: \"mdi-shield-check\",\n                    description:\n                        \"All readings are within configured limits.\",\n                    action: \"Continue monitoring.\"\n                },\n\n                WARNING: {\n                    color: \"#FBBF24\",\n                    background: \"#3B301C\",\n                    icon: \"mdi-alert\",\n                    description:\n                        \"Abnormal water quality readings detected.\",\n                    action:\n                        \"Inspect the water tank and investigate the cause.\"\n                },\n\n                CRITICAL: {\n                    color: \"#F87171\",\n                    background: \"#3B2028\",\n                    icon: \"mdi-alert-octagon\",\n                    description:\n                        \"Critical water quality condition detected.\",\n                    action:\n                        \"Avoid drinking the water until its quality is verified.\"\n                },\n\n                UNKNOWN: {\n                    color: \"#CBD5E1\",\n                    background: \"#303744\",\n                    icon: \"mdi-help-circle\",\n                    description:\n                        \"Water quality cannot be fully assessed.\",\n                    action:\n                        \"Check sensors and device connectivity.\"\n                }\n            };\n\n            return states[this.status];\n        }\n    }\n};\n</script>\n\n<style>\n.aq-status {\n    padding: 20px;\n    border: 1px solid;\n    border-radius: 12px;\n    color: #F1F5F9;\n    width: 100%;\n    box-sizing: border-box;\n}\n\n.aq-status-header {\n    display: flex;\n    align-items: center;\n    gap: 20px;\n}\n\n.aq-heading {\n    font-size: 15px;\n    opacity: 0.85;\n}\n\n.aq-status-value {\n    font-size: 32px;\n    font-weight: 700;\n    letter-spacing: 1px;\n}\n\n.aq-description {\n    font-size: 14px;\n    margin-top: 4px;\n}\n\n.aq-action {\n    margin-top: 16px;\n    padding-top: 12px;\n    border-top: 1px solid rgba(255,255,255,0.15);\n    font-size: 14px;\n    line-height: 1.5;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 880,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b5df39a01ae4d485",
+        "type": "inject",
+        "z": "c1631821a9975a6f",
+        "name": "Check Connection",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "connection_check",
+        "payload": "",
+        "payloadType": "date",
+        "x": 350,
+        "y": 460,
+        "wires": [
+            [
+                "fbb581f9529ac343"
+            ]
+        ]
+    },
+    {
+        "id": "fbb581f9529ac343",
+        "type": "function",
+        "z": "c1631821a9975a6f",
+        "name": "Monitor Device Status",
+        "func": "\nconst TIMEOUT = 20000;\nconst now = Date.now();\n\n// Retrieve the last received device data\nlet lastData = context.get(\"lastData\") || null;\nlet lastSeen = context.get(\"lastSeen\") || null;\n\n// Process incoming sensor messages\nif (msg.topic !== \"connection_check\") {\n    if (!msg.payload || msg.payload.device_id !== \"tank01\") {\n        return null;\n    }\n\n    lastData = msg.payload;\n    lastSeen = now;\n\n    context.set(\"lastData\", lastData);\n    context.set(\"lastSeen\", lastSeen);\n}\n\n// Determine connection status\nconst elapsed = lastSeen === null\n    ? null\n    : now - lastSeen;\n\nlet connectionStatus = \"WAITING\";\n\nif (lastSeen !== null) {\n    connectionStatus = elapsed < TIMEOUT\n        ? \"ONLINE\"\n        : \"OFFLINE\";\n}\n\nconst online = connectionStatus === \"ONLINE\";\n\n// Prepare system status information\nmsg.payload = {\n    device_id: lastData?.device_id || \"tank01\",\n\n    connection_status: connectionStatus,\n\n    device_status: online\n        ? lastData.device_status\n        : \"UNKNOWN\",\n\n    assessment_complete: online\n        ? lastData.assessment_complete\n        : false,\n\n    water_status: online\n        ? lastData.water_status\n        : \"UNKNOWN\",\n\n    fault_code: online\n        ? lastData.fault_code\n        : null,\n\n    last_update: lastSeen,\n\n    seconds_since_update: elapsed === null\n        ? null\n        : Math.floor(elapsed / 1000)\n};\n\nmsg.topic = \"system_status\";\n\n// Display connection status in Node-RED\nnode.status({\n    fill: online ? \"green\"\n        : connectionStatus === \"OFFLINE\" ? \"red\"\n            : \"grey\",\n    shape: online ? \"dot\" : \"ring\",\n    text: connectionStatus\n});\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 460,
+        "wires": [
+            [
+                "83c25d0541afaaef",
+                "8f66701527e49de8",
+                "4748f69bb316b2eb"
+            ]
+        ]
+    },
+    {
+        "id": "83c25d0541afaaef",
+        "type": "ui-template",
+        "z": "c1631821a9975a6f",
+        "group": "914d2e064b2b494f",
+        "page": "",
+        "ui": "",
+        "name": "System Status",
+        "order": 1,
+        "width": "12",
+        "height": "3",
+        "head": "",
+        "format": "\n<template>\n    <div class=\"aq-system-grid\">\n\n        <div v-for=\"card in cards\"\n             :key=\"card.title\"\n             class=\"aq-system-card\">\n\n            <div class=\"aq-system-label\">\n                {{ card.title }}\n            </div>\n\n            <div class=\"aq-system-value\"\n                 :style=\"{ color: card.color }\">\n\n                <v-icon size=\"26\">\n                    {{ card.icon }}\n                </v-icon>\n\n                {{ card.value }}\n            </div>\n\n            <div class=\"aq-system-detail\">\n                {{ card.detail }}\n            </div>\n\n        </div>\n\n    </div>\n</template>\n\n<script>\nexport default {\n    computed: {\n        data() {\n            return this.msg?.payload || {};\n        },\n\n        cards() {\n            const d = this.data;\n\n            const connection =\n                d.connection_status || \"WAITING\";\n\n            const health =\n                d.device_status || \"UNKNOWN\";\n\n            const online = connection === \"ONLINE\";\n            const complete =\n                online && d.assessment_complete === true;\n\n            return [\n                {\n                    title: \"Device Connection\",\n                    value: connection,\n                    icon: online\n                        ? \"mdi-wifi\"\n                        : \"mdi-wifi-off\",\n                    color: online\n                        ? \"#6EE7B7\"\n                        : connection === \"OFFLINE\"\n                            ? \"#F87171\"\n                            : \"#CBD5E1\",\n                    detail: online\n                        ? \"Receiving MQTT data\"\n                        : connection === \"OFFLINE\"\n                            ? \"Device messages timed out\"\n                            : \"Waiting for device data\"\n                },\n                {\n                    title: \"Sensor Health\",\n                    value: health,\n                    icon: health === \"HEALTHY\"\n                        ? \"mdi-shield-check\"\n                        : \"mdi-alert-circle\",\n                    color: health === \"HEALTHY\"\n                        ? \"#6EE7B7\"\n                        : health === \"SENSOR_FAULT\"\n                            ? \"#F87171\"\n                            : \"#CBD5E1\",\n                    detail: health === \"HEALTHY\"\n                        ? \"No reported sensor faults\"\n                        : d.fault_code ||\n                          \"Sensor health unavailable\"\n                },\n                {\n                    title: \"Assessment\",\n                    value: !online\n                        ? \"UNKNOWN\"\n                        : complete\n                            ? \"COMPLETE\"\n                            : \"INCOMPLETE\",\n                    icon: complete\n                        ? \"mdi-clipboard-check\"\n                        : \"mdi-clipboard-alert\",\n                    color: complete\n                        ? \"#6EE7B7\"\n                        : online\n                            ? \"#FBBF24\"\n                            : \"#CBD5E1\",\n                    detail: complete\n                        ? \"All required readings available\"\n                        : \"Full assessment unavailable\"\n                },\n                {\n                    title: \"Last Update\",\n                    value: d.seconds_since_update != null\n                        ? d.seconds_since_update + \"s ago\"\n                        : \"No data\",\n                    icon: \"mdi-clock-outline\",\n                    color: \"#38BDF8\",\n                    detail: d.last_update\n                        ? new Date(d.last_update)\n                            .toLocaleTimeString() +\n                          \" | \" + d.device_id\n                        : \"Device: tank01\"\n                }\n            ];\n        }\n    }\n};\n</script>\n\n<style>\n.aq-system-grid {\n    display: grid;\n    grid-template-columns:\n        repeat(4, minmax(0, 1fr));\n    gap: 12px;\n}\n\n.aq-system-card {\n    background: #242933;\n    border: 1px solid #374151;\n    border-radius: 10px;\n    padding: 16px;\n    min-width: 0;\n    overflow-wrap: anywhere;\n}\n\n.aq-system-label {\n    font-size: 13px;\n    color: #CBD5E1;\n    margin-bottom: 12px;\n}\n\n.aq-system-value {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 18px;\n    font-weight: 700;\n}\n\n.aq-system-detail {\n    font-size: 12px;\n    color: #94A3B8;\n    margin-top: 10px;\n}\n\n@media (max-width: 1000px) {\n    .aq-system-grid {\n        grid-template-columns: repeat(2, 1fr);\n    }\n}\n\n@media (max-width: 500px) {\n    .aq-system-grid {\n        grid-template-columns: 1fr;\n    }\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 860,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4748f69bb316b2eb",
+        "type": "ui-template",
+        "z": "c1631821a9975a6f",
+        "group": "1b3280868220ec4d",
+        "page": "",
+        "ui": "",
+        "name": "\tReadings Status",
+        "order": 1,
+        "width": "12",
+        "height": "1",
+        "head": "",
+        "format": "\n<template>\n    <div class=\"aq-readings-status\"\n         :class=\"recent ? 'aq-recent' : 'aq-stale'\">\n\n        <v-icon size=\"28\">\n            {{ recent\n                ? \"mdi-pulse\"\n                : \"mdi-alert-outline\" }}\n        </v-icon>\n\n        <div>\n            <div class=\"aq-readings-title\">\n                {{ statusTitle }}\n            </div>\n\n            <div class=\"aq-readings-description\">\n                {{ statusDescription }}\n            </div>\n        </div>\n\n    </div>\n</template>\n\n<script>\nexport default {\n    computed: {\n        data() {\n            return this.msg?.payload || {};\n        },\n\n        connection() {\n            return this.data.connection_status\n                || \"WAITING\";\n        },\n\n        recent() {\n            return this.connection === \"ONLINE\"\n                && this.data.device_status === \"HEALTHY\"\n                && this.data.assessment_complete === true;\n        },\n\n        statusTitle() {\n            if (this.connection === \"WAITING\")\n                return \"Waiting for sensor readings\";\n\n            if (this.connection === \"OFFLINE\")\n                return \"Outdated sensor readings\";\n\n            if (!this.recent)\n                return \"Incomplete sensor readings\";\n\n            return \"Recent sensor readings\";\n        },\n\n        statusDescription() {\n            if (this.connection === \"WAITING\")\n                return \"Displayed values may be from a previous connection.\";\n\n            if (this.connection === \"OFFLINE\")\n                return \"Device offline. Displayed values are not current measurements.\";\n\n            if (!this.recent)\n                return \"Some sensor values may be unavailable or outdated.\";\n\n            return \"Receiving recent measurements from tank01.\";\n        }\n    }\n};\n</script>\n\n<style>\n.aq-readings-status {\n    display: flex;\n    align-items: center;\n    gap: 14px;\n    padding: 12px 16px;\n    border: 1px solid;\n    border-radius: 8px;\n}\n\n.aq-recent {\n    background: #15382E;\n    border-color: #6EE7B7;\n    color: #6EE7B7;\n}\n\n.aq-stale {\n    background: #392F21;\n    border-color: #FBBF24;\n    color: #FBBF24;\n}\n\n.aq-readings-title {\n    font-size: 16px;\n    font-weight: 600;\n}\n\n.aq-readings-description {\n    font-size: 13px;\n    color: #CBD5E1;\n    margin-top: 4px;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 860,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "76fab18d4de7852e",
+        "type": "inject",
+        "z": "1fd763b9b79d26f4",
+        "name": "Test Sensor Data",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{     \"device_id\": \"tank01\",     \"sequence\": 1,     \"ph\": 7.2,     \"turbidity\": 0.5,     \"tds\": 300,     \"chlorine\": 0.3,     \"temperature\": 23,     \"water_status\": \"NORMAL\",     \"device_status\": \"HEALTHY\",     \"assessment_complete\": true,     \"fault_code\": null }",
+        "payloadType": "json",
+        "x": 120,
+        "y": 220,
+        "wires": [
+            [
+                "da0a8a1f5b4900a7"
+            ]
+        ]
+    },
+    {
+        "id": "da0a8a1f5b4900a7",
+        "type": "mqtt out",
+        "z": "1fd763b9b79d26f4",
+        "name": "Publish Test Data",
+        "topic": "aquaguard/team-7q42/tank01/telemetry",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "e7e13a377fac340f",
+        "x": 350,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "bb37eccc2f548a7f",
+        "type": "ui-chart",
+        "z": "f70bd3d92589a8c8",
+        "group": "25da4e97dc8a1853",
+        "name": "pH History",
+        "label": "pH History",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "pH",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "14",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "7",
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "8000",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 730,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ce5a8189ac6f3599",
+        "type": "inject",
+        "z": "f70bd3d92589a8c8",
+        "name": "Test History",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 330,
+        "y": 200,
+        "wires": [
+            [
+                "7c6593ce5a431d75"
+            ]
+        ]
+    },
+    {
+        "id": "7c6593ce5a431d75",
+        "type": "function",
+        "z": "f70bd3d92589a8c8",
+        "name": "Generate Test Data",
+        "func": "\nconst now = Date.now();\n\nconst readings = [\n    7.2, 7.4, 7.1, 6.8, 7.3,\n    7.6, 8.2, 8.7, 7.5, 7.2\n];\n\nmsg.topic = \"pH\";\nmsg.action = \"replace\";\n\nmsg.payload = readings.map((value, index) => ({\n    x: now - (readings.length - 1 - index) * 300000,\n    y: value\n}));\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 200,
+        "wires": [
+            [
+                "bb37eccc2f548a7f"
+            ]
+        ]
+    }
+]
