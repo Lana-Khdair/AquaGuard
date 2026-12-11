@@ -314,8 +314,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 540,
-        "y": 120,
+        "x": 560,
+        "y": 180,
         "wires": []
     },
     {
@@ -334,9 +334,10 @@
         "y": 220,
         "wires": [
             [
-                "1c5b6ff6579cc593",
                 "39fd51b8ea26f1ff",
-                "fbb581f9529ac343"
+                "fbb581f9529ac343",
+                "1c5b6ff6579cc593",
+                "f0b3d987d32ae5a0"
             ]
         ]
     },
@@ -805,6 +806,92 @@
         ]
     },
     {
+        "id": "f0b3d987d32ae5a0",
+        "type": "delay",
+        "z": "c1631821a9975a6f",
+        "name": "Cloud Upload Limit",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "20",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 590,
+        "y": 120,
+        "wires": [
+            [
+                "59307c75056d25ef"
+            ]
+        ]
+    },
+    {
+        "id": "1757d7f89d96c47f",
+        "type": "http request",
+        "z": "c1631821a9975a6f",
+        "name": "Upload to ThingSpeak",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.thingspeak.com/update.json",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1120,
+        "y": 120,
+        "wires": [
+            [
+                "9b41939156ccc22c"
+            ]
+        ]
+    },
+    {
+        "id": "9b41939156ccc22c",
+        "type": "debug",
+        "z": "c1631821a9975a6f",
+        "name": "Cloud Upload Result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1380,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "59307c75056d25ef",
+        "type": "function",
+        "z": "c1631821a9975a6f",
+        "name": "Prepare ThingSpeak Data",
+        "func": "\nconst data = msg.payload;\nconst apiKey = env.get(\"THINGSPEAK_WRITE_KEY\");\n\nif (!apiKey) {\n    node.error(\"ThingSpeak Write API Key is missing\");\n    return null;\n}\n\n// Map MQTT telemetry to ThingSpeak fields\nconst fields = {\n    field1: data.ph,\n    field2: data.turbidity,\n    field3: data.tds,\n    field4: data.chlorine,\n    field5: data.temperature,\n    field6: data.water_status,\n    field7: data.device_status,\n    field8: data.assessment_complete ? 1 : 0\n};\n\n// Do not upload unavailable sensor readings\nfor (const key of Object.keys(fields)) {\n    if (fields[key] === null || fields[key] === undefined) {\n        delete fields[key];\n    }\n}\n\n// Prepare HTTPS request\nmsg.headers = {\n    \"Content-Type\": \"application/json\",\n    \"THINGSPEAKAPIKEY\": apiKey\n};\n\nmsg.payload = JSON.stringify(fields);\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 120,
+        "wires": [
+            [
+                "1757d7f89d96c47f"
+            ]
+        ]
+    },
+    {
         "id": "76fab18d4de7852e",
         "type": "inject",
         "z": "1fd763b9b79d26f4",
@@ -900,57 +987,475 @@
         ],
         "gridColorDefault": true,
         "width": 6,
-        "height": 8,
+        "height": "4",
         "className": "",
         "interpolation": "linear",
-        "x": 730,
+        "x": 1030,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6f68a82cfd063d6c",
+        "type": "ui-chart",
+        "z": "f70bd3d92589a8c8",
+        "group": "25da4e97dc8a1853",
+        "name": "Chlorine History",
+        "label": "Free Chlorine History",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "mg/L",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "7",
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "8000",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1040,
         "y": 200,
         "wires": [
             []
         ]
     },
     {
-        "id": "ce5a8189ac6f3599",
+        "id": "75318d094aabb7ca",
+        "type": "ui-chart",
+        "z": "f70bd3d92589a8c8",
+        "group": "0d3b41712be9decf",
+        "name": "Turbidity History",
+        "label": "Turbidity History",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "NTU",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "7",
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "8000",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1040,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "23144917fc107311",
+        "type": "ui-chart",
+        "z": "f70bd3d92589a8c8",
+        "group": "0d3b41712be9decf",
+        "name": "TDS History",
+        "label": "TDS History",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "mg/L",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "7",
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "8000",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1030,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "61c417f445ec3a41",
+        "type": "ui-chart",
+        "z": "f70bd3d92589a8c8",
+        "group": "f63012e682eec67b",
+        "name": "Temperature History",
+        "label": "Temperature History",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "°C",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "7",
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "8000",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "12",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1060,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9cfa2d0633eef724",
         "type": "inject",
         "z": "f70bd3d92589a8c8",
-        "name": "Test History",
+        "name": "Load History",
         "props": [
             {
                 "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
             }
         ],
-        "repeat": "",
+        "repeat": "30",
         "crontab": "",
-        "once": false,
+        "once": true,
         "onceDelay": 0.1,
         "topic": "",
         "payload": "",
         "payloadType": "date",
-        "x": 330,
-        "y": 200,
+        "x": 80,
+        "y": 160,
         "wires": [
             [
-                "7c6593ce5a431d75"
+                "01029c2d246427c6"
             ]
         ]
     },
     {
-        "id": "7c6593ce5a431d75",
+        "id": "6536e5047096f868",
         "type": "function",
         "z": "f70bd3d92589a8c8",
-        "name": "Generate Test Data",
-        "func": "\nconst now = Date.now();\n\nconst readings = [\n    7.2, 7.4, 7.1, 6.8, 7.3,\n    7.6, 8.2, 8.7, 7.5, 7.2\n];\n\nmsg.topic = \"pH\";\nmsg.action = \"replace\";\n\nmsg.payload = readings.map((value, index) => ({\n    x: now - (readings.length - 1 - index) * 300000,\n    y: value\n}));\n\nreturn msg;\n",
+        "name": "Prepare History Request",
+        "func": "\nconst channelId = env.get(\"THINGSPEAK_CHANNEL_ID\");\nconst readKey = env.get(\"THINGSPEAK_READ_KEY\");\n\nif (!channelId || !readKey) {\n    node.error(\"ThingSpeak read configuration is missing\");\n    return null;\n}\n\n// Retrieve measurements from the last hour\nconst minutes = msg.historyMinutes || 60;\n\nmsg.url =\n    `https://api.thingspeak.com/channels/${encodeURIComponent(channelId)}/feeds.json` +\n    `?api_key=${encodeURIComponent(readKey)}&minutes=${minutes}`;\n\n// Aggregate longer ranges to avoid exceeding feed limits\nif (minutes === 10080) {\n    msg.url += \"&average=5\";\n}\nreturn msg;\n",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 530,
-        "y": 200,
+        "x": 470,
+        "y": 180,
+        "wires": [
+            [
+                "8790d34c67655eb1"
+            ]
+        ]
+    },
+    {
+        "id": "8790d34c67655eb1",
+        "type": "http request",
+        "z": "f70bd3d92589a8c8",
+        "name": "Read from ThingSpeak",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 470,
+        "y": 340,
+        "wires": [
+            [
+                "c401f6f2ee04f9e1"
+            ]
+        ]
+    },
+    {
+        "id": "c401f6f2ee04f9e1",
+        "type": "function",
+        "z": "f70bd3d92589a8c8",
+        "name": "Format Sensor History",
+        "func": "\nif (msg.statusCode !== 200 ||\n    !msg.payload ||\n    !Array.isArray(msg.payload.feeds)) {\n\n    node.status({\n        fill: \"red\",\n        shape: \"ring\",\n        text: \"History unavailable\"\n    });\n\n    node.error(\"Unable to retrieve ThingSpeak history\");\n    return null;\n}\n\nconst feeds = msg.payload.feeds;\n\n// Mapping follows our chart output order\nconst sensors = [\n    { name: \"pH\", field: \"field1\" },\n    { name: \"Free Chlorine\", field: \"field4\" },\n    { name: \"Turbidity\", field: \"field2\" },\n    { name: \"TDS\", field: \"field3\" },\n    { name: \"Temperature\", field: \"field5\" }\n];\n\nconst messages = sensors.map(sensor => {\n\n    const points = feeds\n        .filter(entry =>\n            entry[sensor.field] !== null &&\n            entry[sensor.field] !== undefined &&\n            String(entry[sensor.field]).trim() !== \"\"\n        )\n        .map(entry => ({\n            x: new Date(entry.created_at).getTime(),\n            y: Number(entry[sensor.field])\n        }))\n        .filter(point =>\n            Number.isFinite(point.x) &&\n            Number.isFinite(point.y)\n        )\n        .sort((a, b) => a.x - b.x);\n\n    return {\n        topic: sensor.name,\n        action: \"replace\",\n        payload: points\n    };\n});\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: `${feeds.length} entries loaded`\n});\n\nreturn messages;\n",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 260,
         "wires": [
             [
                 "bb37eccc2f548a7f"
+            ],
+            [
+                "6f68a82cfd063d6c"
+            ],
+            [
+                "75318d094aabb7ca"
+            ],
+            [
+                "23144917fc107311"
+            ],
+            [
+                "61c417f445ec3a41"
+            ]
+        ]
+    },
+    {
+        "id": "1a8287dabcc4bc7c",
+        "type": "ui-dropdown",
+        "z": "f70bd3d92589a8c8",
+        "group": "ead296d5e2540ae3",
+        "name": "History Time Range",
+        "label": "Time Range",
+        "tooltip": "",
+        "order": 1,
+        "width": "8",
+        "height": "1",
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "Last 1 hour",
+                "value": 60,
+                "type": "num"
+            },
+            {
+                "label": "Last 6 hours",
+                "value": 360,
+                "type": "num"
+            },
+            {
+                "label": "Last 24 hours",
+                "value": 1440,
+                "type": "num"
+            },
+            {
+                "label": "Last 7 days",
+                "value": 10080,
+                "type": "num"
+            }
+        ],
+        "payload": "",
+        "topic": "history_range",
+        "topicType": "str",
+        "className": "",
+        "typeIsComboBox": true,
+        "msgTrigger": "onChange",
+        "x": 90,
+        "y": 20,
+        "wires": [
+            [
+                "01029c2d246427c6"
+            ]
+        ]
+    },
+    {
+        "id": "71ac644fc6b8a4d9",
+        "type": "ui-button",
+        "z": "f70bd3d92589a8c8",
+        "group": "ead296d5e2540ae3",
+        "name": "Refresh History",
+        "label": "Refresh",
+        "order": 2,
+        "width": "4",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "refresh",
+        "iconPosition": "left",
+        "payload": "refresh",
+        "payloadType": "str",
+        "topic": "history_refresh",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 80,
+        "y": 80,
+        "wires": [
+            [
+                "01029c2d246427c6"
+            ]
+        ]
+    },
+    {
+        "id": "01029c2d246427c6",
+        "type": "function",
+        "z": "f70bd3d92589a8c8",
+        "name": "Manage History Range",
+        "func": "\nconst allowedRanges = [60, 360, 1440, 10080];\n\nlet minutes = flow.get(\"historyMinutes\") || 60;\n\nif (msg.topic === \"history_range\") {\n    const selected = Number(msg.payload);\n\n    if (!allowedRanges.includes(selected)) {\n        return null;\n    }\n\n    minutes = selected;\n    flow.set(\"historyMinutes\", minutes);\n}\n\nmsg.historyMinutes = minutes;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 40,
+        "wires": [
+            [
+                "6536e5047096f868"
             ]
         ]
     }
