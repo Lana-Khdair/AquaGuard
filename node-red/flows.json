@@ -699,7 +699,7 @@
         "templateScope": "local",
         "className": "",
         "x": 880,
-        "y": 460,
+        "y": 440,
         "wires": [
             []
         ]
@@ -725,8 +725,8 @@
         "topic": "connection_check",
         "payload": "",
         "payloadType": "date",
-        "x": 350,
-        "y": 460,
+        "x": 330,
+        "y": 500,
         "wires": [
             [
                 "fbb581f9529ac343"
@@ -746,12 +746,13 @@
         "finalize": "",
         "libs": [],
         "x": 600,
-        "y": 460,
+        "y": 500,
         "wires": [
             [
                 "83c25d0541afaaef",
                 "8f66701527e49de8",
-                "4748f69bb316b2eb"
+                "4748f69bb316b2eb",
+                "c2028f701ff1f887"
             ]
         ]
     },
@@ -775,7 +776,7 @@
         "templateScope": "local",
         "className": "",
         "x": 860,
-        "y": 520,
+        "y": 480,
         "wires": [
             []
         ]
@@ -800,7 +801,7 @@
         "templateScope": "local",
         "className": "",
         "x": 860,
-        "y": 580,
+        "y": 520,
         "wires": [
             []
         ]
@@ -892,27 +893,59 @@
         ]
     },
     {
-        "id": "76fab18d4de7852e",
-        "type": "inject",
-        "z": "1fd763b9b79d26f4",
-        "name": "Test Sensor Data",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "{     \"device_id\": \"tank01\",     \"sequence\": 1,     \"ph\": 7.2,     \"turbidity\": 0.5,     \"tds\": 300,     \"chlorine\": 0.3,     \"temperature\": 23,     \"water_status\": \"NORMAL\",     \"device_status\": \"HEALTHY\",     \"assessment_complete\": true,     \"fault_code\": null }",
-        "payloadType": "json",
-        "x": 120,
-        "y": 220,
+        "id": "170af93c7adc3dd2",
+        "type": "e-mail",
+        "z": "c1631821a9975a6f",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "${ALERT_RECIPIENT}",
+        "dname": "Send Email",
+        "x": 1310,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "db892d01d7a074b2",
+        "type": "function",
+        "z": "c1631821a9975a6f",
+        "name": "Prepare Email",
+        "func": "\nconst data = msg.payload;\n\n// Validate incoming alert event\nif (!data || !data.event) {\n    return null;\n}\n\n// Define email templates\nconst templates = {\n\n    WATER_WARNING: {\n        subject: \"Water Quality Warning\",\n        message: \"AquaGuard has detected abnormal water quality readings that require attention.\",\n        action: \"Review the sensor readings on the dashboard and monitor the water condition.\"\n    },\n\n    WATER_CRITICAL: {\n        subject: \"Critical Water Quality Alert\",\n        message: \"AquaGuard has detected a critical water quality condition.\",\n        action: \"Avoid using the water for drinking until its quality has been independently verified. Inspect the water source and review the dashboard.\"\n    },\n\n    WATER_RECOVERY: {\n        subject: \"Water Quality Recovery\",\n        message: \"The monitored water parameters have returned to their configured normal ranges.\",\n        action: \"Continue monitoring the water quality. Normal sensor readings do not guarantee that water is safe to drink.\"\n    },\n\n    SENSOR_FAULT: {\n        subject: \"Sensor Failure Detected\",\n        message: \"AquaGuard has detected a sensor malfunction. The water quality assessment may be incomplete.\",\n        action: \"Inspect the affected sensor and its connections.\"\n    },\n\n    SENSOR_RECOVERY: {\n        subject: \"Sensor Recovery\",\n        message: \"The device reports that the previous sensor fault has been resolved.\",\n        action: \"Review the latest sensor readings and assessment status on the dashboard.\"\n    },\n\n    NETWORK_FAILURE: {\n        subject: \"Device Connection Lost\",\n        message: \"No device telemetry has been received for at least 20 seconds.\",\n        action: \"Check the device power supply, network connection and MQTT communication.\"\n    },\n\n    NETWORK_RECOVERY: {\n        subject: \"Device Connection Restored\",\n        message: \"AquaGuard has resumed receiving telemetry from the device.\",\n        action: \"Review the latest device status and water quality readings on the dashboard.\"\n    }\n};\n\n// Select the matching template\nconst template = templates[data.event];\n\nif (!template) {\n    return null;\n}\n\n// Format timestamps\nconst eventTime = data.timestamp\n    ? new Date(data.timestamp).toISOString()\n    : new Date().toISOString();\n\nconst lastUpdate = data.last_update !== null &&\n    data.last_update !== undefined\n    ? new Date(data.last_update).toISOString()\n    : \"Unavailable\";\n\n// Prepare email subject\nmsg.topic = `[AquaGuard] ${template.subject}`;\n\n// Prepare email body\nmsg.payload = `Dear User,\n\n${template.message}\n\nSYSTEM INFORMATION\n------------------------------\nDevice: ${data.device_id}\nWater Status: ${data.water_status}\nDevice Status: ${data.device_status}\nConnection Status: ${data.connection_status}\nAssessment Complete: ${data.assessment_complete ? \"Yes\" : \"No\"}\nFault Code: ${data.fault_code || \"None reported\"}\nEvent Time (UTC): ${eventTime}\nLast Device Update (UTC): ${lastUpdate}\n\nRECOMMENDED ACTION\n------------------------------\n${template.action}\n\nPlease refer to the AquaGuard dashboard for further information.\n\nThis is an automated notification from AquaGuard.\nSmart Water Quality Monitoring and Early Warning System.\n`;\n\n// Display the prepared notification\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: template.subject\n});\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 580,
         "wires": [
             [
-                "da0a8a1f5b4900a7"
+                "170af93c7adc3dd2"
+            ]
+        ]
+    },
+    {
+        "id": "c2028f701ff1f887",
+        "type": "function",
+        "z": "c1631821a9975a6f",
+        "name": "Detect Status Changes",
+        "func": "\nconst current = msg.payload;\n\n// Validate incoming system status\nif (msg.topic !== \"system_status\" ||\n    !current ||\n    current.device_id !== \"tank01\") {\n    return null;\n}\n\n// Retrieve previous known statuses\nconst previous = context.get(\"previousStatus\") || {\n    connection: null,\n    device: null,\n    water: null\n};\n\n// Store generated notification events\nconst alerts = [];\n\n// Helper function to create an alert\nfunction addAlert(type) {\n    alerts.push({\n        topic: type,\n        payload: {\n            ...current,\n            event: type,\n            timestamp: new Date().toISOString()\n        }\n    });\n}\n\n// 1. Detect network failure and recovery\nif (current.connection_status === \"OFFLINE\" &&\n    previous.connection !== \"OFFLINE\") {\n\n    addAlert(\"NETWORK_FAILURE\");\n}\n\nif (current.connection_status === \"ONLINE\" &&\n    previous.connection === \"OFFLINE\") {\n\n    addAlert(\"NETWORK_RECOVERY\");\n}\n\n// 2. Process device and water statuses only when online\nif (current.connection_status === \"ONLINE\") {\n\n    // Detect sensor failure\n    if (current.device_status === \"SENSOR_FAULT\" &&\n        previous.device !== \"SENSOR_FAULT\") {\n\n        addAlert(\"SENSOR_FAULT\");\n    }\n\n    // Detect sensor recovery\n    if (current.device_status === \"HEALTHY\" &&\n        previous.device === \"SENSOR_FAULT\") {\n\n        addAlert(\"SENSOR_RECOVERY\");\n    }\n\n    // Remember valid device status\n    if ([\"HEALTHY\", \"SENSOR_FAULT\"]\n        .includes(current.device_status)) {\n\n        previous.device = current.device_status;\n    }\n\n    // 3. Process complete water assessments\n    if (current.assessment_complete === true &&\n        [\"NORMAL\", \"WARNING\", \"CRITICAL\"]\n            .includes(current.water_status)) {\n\n        if (current.water_status !== previous.water) {\n\n            if (current.water_status === \"WARNING\") {\n                addAlert(\"WATER_WARNING\");\n            }\n\n            else if (current.water_status === \"CRITICAL\") {\n                addAlert(\"WATER_CRITICAL\");\n            }\n\n            else if (current.water_status === \"NORMAL\" &&\n                [\"WARNING\", \"CRITICAL\"]\n                    .includes(previous.water)) {\n\n                addAlert(\"WATER_RECOVERY\");\n            }\n        }\n\n        previous.water = current.water_status;\n    }\n}\n\n// Remember valid connection status\nif ([\"ONLINE\", \"OFFLINE\"]\n    .includes(current.connection_status)) {\n\n    previous.connection = current.connection_status;\n}\n\n// Save statuses for the next message\ncontext.set(\"previousStatus\", previous);\n\n// Display notification activity\nif (alerts.length > 0) {\n\n    node.status({\n        fill: \"blue\",\n        shape: \"dot\",\n        text: alerts.map(alert => alert.topic).join(\", \")\n    });\n\n    return [alerts];\n}\n\nnode.status({\n    fill: \"green\",\n    shape: \"ring\",\n    text: \"Monitoring - no new alerts\"\n});\n\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 580,
+        "wires": [
+            [
+                "db892d01d7a074b2"
             ]
         ]
     },
@@ -930,9 +963,34 @@
         "correl": "",
         "expiry": "",
         "broker": "e7e13a377fac340f",
-        "x": 350,
-        "y": 220,
+        "x": 410,
+        "y": 280,
         "wires": []
+    },
+    {
+        "id": "76fab18d4de7852e",
+        "type": "inject",
+        "z": "1fd763b9b79d26f4",
+        "name": "Test Sensor Data",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": " {     \"device_id\": \"tank01\",     \"sequence\": 8,     \"ph\": 7.2,     \"turbidity\": 0.5,     \"tds\": 300,     \"chlorine\": 0.3,     \"temperature\": 23,     \"water_status\": \"NORMAL\",     \"device_status\": \"HEALTHY\",     \"assessment_complete\": true,     \"fault_code\": null }",
+        "payloadType": "json",
+        "x": 160,
+        "y": 280,
+        "wires": [
+            [
+                "da0a8a1f5b4900a7"
+            ]
+        ]
     },
     {
         "id": "bb37eccc2f548a7f",
