@@ -282,6 +282,13 @@
         "tab": ""
     },
     {
+        "id": "98566a28e58a8127",
+        "type": "sqlitedb",
+        "db": "./database/aquaguard.db",
+        "mode": "RWC",
+        "ext": false
+    },
+    {
         "id": "557e2f94f549d24e",
         "type": "mqtt in",
         "z": "c1631821a9975a6f",
@@ -295,28 +302,12 @@
         "rh": 0,
         "inputs": 0,
         "x": 100,
-        "y": 220,
+        "y": 300,
         "wires": [
             [
                 "7f07be22338ef623"
             ]
         ]
-    },
-    {
-        "id": "1c5b6ff6579cc593",
-        "type": "debug",
-        "z": "c1631821a9975a6f",
-        "name": "debug 1",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 560,
-        "y": 180,
-        "wires": []
     },
     {
         "id": "7f07be22338ef623",
@@ -330,14 +321,14 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 330,
-        "y": 220,
+        "x": 350,
+        "y": 300,
         "wires": [
             [
                 "39fd51b8ea26f1ff",
                 "fbb581f9529ac343",
-                "1c5b6ff6579cc593",
-                "f0b3d987d32ae5a0"
+                "f0b3d987d32ae5a0",
+                "2c0b7b09801d0307"
             ]
         ]
     },
@@ -354,7 +345,7 @@
         "finalize": "",
         "libs": [],
         "x": 600,
-        "y": 280,
+        "y": 300,
         "wires": [
             [
                 "d92339398f13e49d"
@@ -434,7 +425,7 @@
         "styleGlow": false,
         "className": "",
         "x": 830,
-        "y": 200,
+        "y": 220,
         "wires": [
             []
         ]
@@ -488,7 +479,7 @@
         "styleGlow": false,
         "className": "",
         "x": 840,
-        "y": 240,
+        "y": 260,
         "wires": [
             []
         ]
@@ -554,7 +545,7 @@
         "styleGlow": false,
         "className": "",
         "x": 840,
-        "y": 320,
+        "y": 340,
         "wires": [
             []
         ]
@@ -620,7 +611,7 @@
         "styleGlow": false,
         "className": "",
         "x": 860,
-        "y": 360,
+        "y": 380,
         "wires": [
             []
         ]
@@ -674,7 +665,7 @@
         "styleGlow": false,
         "className": "",
         "x": 830,
-        "y": 280,
+        "y": 300,
         "wires": [
             []
         ]
@@ -823,8 +814,8 @@
         "drop": true,
         "allowrate": false,
         "outputs": 1,
-        "x": 590,
-        "y": 120,
+        "x": 610,
+        "y": 160,
         "wires": [
             [
                 "59307c75056d25ef"
@@ -848,7 +839,7 @@
         "senderr": false,
         "headers": [],
         "x": 1120,
-        "y": 120,
+        "y": 160,
         "wires": [
             [
                 "9b41939156ccc22c"
@@ -869,7 +860,7 @@
         "statusVal": "",
         "statusType": "auto",
         "x": 1380,
-        "y": 120,
+        "y": 160,
         "wires": []
     },
     {
@@ -884,8 +875,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 850,
-        "y": 120,
+        "x": 870,
+        "y": 160,
         "wires": [
             [
                 "1757d7f89d96c47f"
@@ -948,6 +939,74 @@
                 "db892d01d7a074b2"
             ]
         ]
+    },
+    {
+        "id": "4f6501f0026f300d",
+        "type": "sqlite",
+        "z": "c1631821a9975a6f",
+        "mydb": "98566a28e58a8127",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO sensor_readings (\n    device_id,\n    sequence,\n    ph,\n    turbidity,\n    tds,\n    chlorine,\n    temperature,\n    water_status,\n    device_status,\n    assessment_complete,\n    fault_code\n)\nVALUES (\n    $device_id,\n    $sequence,\n    $ph,\n    $turbidity,\n    $tds,\n    $chlorine,\n    $temperature,\n    $water_status,\n    $device_status,\n    $assessment_complete,\n    $fault_code\n);",
+        "name": "AquaGuard DB",
+        "x": 840,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2c0b7b09801d0307",
+        "type": "function",
+        "z": "c1631821a9975a6f",
+        "name": "Preaper SQLite Data",
+        "func": "const p = msg.payload;\n\nmsg.params = {\n    $device_id: p.device_id,\n    $sequence: p.sequence,\n    $ph: p.ph,\n    $turbidity: p.turbidity,\n    $tds: p.tds,\n    $chlorine: p.chlorine,\n    $temperature: p.temperature,\n    $water_status: p.water_status,\n    $device_status: p.device_status,\n    $assessment_complete: p.assessment_complete ? 1 : 0,\n    $fault_code: p.fault_code ?? null\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 100,
+        "wires": [
+            [
+                "4f6501f0026f300d"
+            ]
+        ]
+    },
+    {
+        "id": "b2b2bb2b09775326",
+        "type": "catch",
+        "z": "c1631821a9975a6f",
+        "name": "",
+        "scope": [
+            "4f6501f0026f300d"
+        ],
+        "uncaught": false,
+        "x": 730,
+        "y": 40,
+        "wires": [
+            [
+                "517c6aa837eac0a6"
+            ]
+        ]
+    },
+    {
+        "id": "517c6aa837eac0a6",
+        "type": "debug",
+        "z": "c1631821a9975a6f",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 900,
+        "y": 40,
+        "wires": []
     },
     {
         "id": "da0a8a1f5b4900a7",
