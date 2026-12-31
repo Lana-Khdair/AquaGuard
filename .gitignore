@@ -15,3 +15,8 @@ node-red/.sessions.json
 
 # Logs
 *.log
+
+# SQLite database files
+node-red/database/*.db
+node-red/database/*.sqlite
+node-red/database/*.sqlite3
