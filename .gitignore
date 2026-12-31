@@ -20,3 +20,6 @@ node-red/.sessions.json
 node-red/database/*.db
 node-red/database/*.sqlite
 node-red/database/*.sqlite3
+
+# Generated automated test reports
+testing/results/
