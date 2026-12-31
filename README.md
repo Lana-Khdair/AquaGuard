@@ -6,6 +6,11 @@ A university IoT project that monitors pH, turbidity, TDS, free chlorine and tem
 
 The ESP32 publishes telemetry every five seconds. Demonstration thresholds classify readings as NORMAL, WARNING or CRITICAL. Sensor faults are reported separately, and Node-RED marks the device offline after 20 seconds without valid telemetry. These readings do not certify drinking-water safety.
 
+## Final report and presentation
+
+- [Final IoT Project Report (Google Docs)](https://docs.google.com/document/d/1WjDi-yKXTceGHUUSRRCo6md2Vk4hZnj96yaPEstAwOc/edit?tab=t.0)
+- [Project Presentation (Google Slides)](https://docs.google.com/presentation/d/195O9s-hs2FPSUKKylTJiw3uVlXNTc_2G3y0yP8gMhlI/edit?slide=id.h332a6198f85e1cbd_3_336#slide=id.h332a6198f85e1cbd_3_336)
+
 ## Project structure
 
 | Folder | Contents |
