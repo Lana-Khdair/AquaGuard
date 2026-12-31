@@ -168,3 +168,74 @@ The preparation tests execute the actual preparation function. They verify all 1
 No MQTT, email, ThingSpeak, hardware/simulation, or production database access occurred. No dependency or package files were changed.
 
 
+
+## Phase 3: Node-RED runtime and SQLite integration
+
+**Result: PASS** for the isolated runtime cases listed below. The actual Node-RED `5.0.10` runtime executed the project’s current Validation and Prepare SQLite Data Function source and the installed SQLite node (`node-red-node-sqlite` `3.0.0`).
+
+### Isolated setup
+
+- Runtime `userDir`, copied `flows.json`, and SQLite database were created under the OS temporary directory. The temporary SQLite path was printed and checked against the production database path before `RED.start()`.
+- Temporary database path used: `C:\Users\User\AppData\Local\Temp\aquaguard-phase3-tRsLXZ\aquaguard-phase3.db` (removed after verification).
+- The copied flow contained only four one-shot local Inject nodes, the actual project Validation and Prepare SQLite Data Function nodes, the actual SQLite node with its database config redirected to the temporary DB, and a local test observer.
+- The project schema was initialized in the temporary DB. The Node-RED runtime used a temporary user directory and loaded only the installed SQLite module alongside Node-RED core nodes. No MQTT, email, ThingSpeak, dashboard, or production credentials were used.
+- No original flow or Function source was edited. No package was installed.
+
+### Test cases and results
+
+| Case | Result | Runtime/database observation |
+|---|---|---|
+| Normal telemetry, `sequence=7301` | PASS | Reached the post-SQLite observer and was stored with pH `7.2`, `assessment_complete=1` as SQLite `integer`, and `fault_code=NULL`. |
+| Explicit null sensor, `sequence=7302` | PASS | Reached SQLite; pH remained NULL, assessment remained integer `1`, and `fault_code` remained NULL. |
+| `assessment_complete=false`, `sequence=7303` | PASS | Sensor-fault sample reached SQLite with assessment integer `0`, device status `SENSOR_FAULT`, and sample fault code `TEST_SENSOR_FAULT`. |
+| Invalid string pH, `sequence=7304` | PASS | Actual validation function warned `Invalid sensor value: ph`; no row with sequence 7304 was stored. |
+| Runtime SQLite/error handling | PASS | Runtime error count was `0`; `RED.stop()` resolved successfully. |
+| Temporary artifact cleanup | PASS | The temporary database and user directory were removed after results were collected. |
+
+Direct readback from the disposable database before cleanup:
+
+```json
+[
+  {"sequence":7301,"ph":7.2,"assessment_complete":1,"fault_code":null,"device_status":"HEALTHY","water_status":"NORMAL","assessment_type":"integer"},
+  {"sequence":7302,"ph":null,"assessment_complete":1,"fault_code":null,"device_status":"HEALTHY","water_status":"NORMAL","assessment_type":"integer"},
+  {"sequence":7303,"ph":7.2,"assessment_complete":0,"fault_code":"TEST_SENSOR_FAULT","device_status":"SENSOR_FAULT","water_status":"UNKNOWN","assessment_type":"integer"}
+]
+```
+
+The direct readback used `typeof(assessment_complete)` and confirmed SQLite stored all three assessment values as `integer`.
+
+Runtime result lines:
+
+```text
+CONFIRMED_PRODUCTION_DB_NOT_TARGETED=true
+TEMP_SCHEMA_INITIALIZED=true
+PASS - normal telemetry inserted with assessment_complete=1 and NULL fault_code
+PASS - explicit NULL sensor inserted and preserved; NULL fault_code preserved
+PASS - assessment_complete=false inserted as integer 0
+PASS - invalid telemetry was rejected and absent from SQLite
+RUNTIME_ERROR_COUNT=0
+RUNTIME_SHUTDOWN_CONFIRMED=true
+TEMP_CLEANUP_CONFIRMED=True
+```
+
+The temporary runtime emitted the expected validation warning for the deliberately invalid pH sample. It also emitted generic startup warnings because the disposable user directory had no encrypted credentials file; the isolated flow contained no credentialed nodes and no credential values were read or exposed.
+
+### Phase 3 limitations and remaining untested checks
+
+This verifies local Node-RED runtime execution and SQLite insertion against a temporary database. It does not verify Wokwi or hardware telemetry, any broker connection, external service, or delivery behavior. **Live MQTT, Node-RED runtime integration with the real project flow, email delivery, and ThingSpeak delivery remain untested.**
+
+## ThingSpeak live integration test
+
+**Result: PASS.** One controlled write was sent to the existing shared AquaGuard channel using the corrected `Prepare ThingSpeak Data` function. No retry was made.
+
+### HTTP write and readback
+
+- Write request count: exactly **1** HTTP POST to the configured ThingSpeak update endpoint.
+- HTTP response: `200`; ThingSpeak returned a positive entry ID and the entry appeared in the shared channel.
+- Synthetic NORMAL payload values verified on readback: field1 pH `7.31`, field2 turbidity `0.43`, field3 TDS `317.42`, field4 temperature `22.73`, field5 free chlorine `0.37`, and field6 NORMAL `0`.
+- Status marker: `AquaGuard:v2` was included in the upload and confirmed in the channel.
+- Fields 7 and 8 were absent from the submitted body and unpopulated in the feed.
+
+The initial readback did not include the marker because the feeds GET request omitted the optional `status=true` query parameter. A subsequent read-only GET with `status=true` found the same synthetic entry and confirmed the exact marker. Future readback verification must request `status=true`; no upload-function correction was necessary.
+
+No additional writes were made during marker investigation. No project files were changed during the live test or investigation.
